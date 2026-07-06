@@ -515,6 +515,12 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 28px rgba(201,167,77,.25);
     }
+    .form-submit:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
 
     /* ─── FOOTER ────────────────────────────────────── */
     footer {
@@ -796,7 +802,7 @@
       </div>
     </div>
 
-<form class="contact-form reveal" action="https://api.web3forms.com/submit" method="POST">
+<form class="contact-form reveal" id="contactForm">
   <input type="hidden" name="access_key" value="1f7a9685-c2f4-4e9b-be4c-98cf4d052d28">
   <div class="form-row">
     <div class="form-group">
@@ -820,9 +826,10 @@
     <label>Message</label>
     <textarea name="message" placeholder="Bonjour Hugues…" required></textarea>
   </div>
-  <button type="submit" class="form-submit">
-    <i class="fa-solid fa-paper-plane" style="margin-right:8px"></i> Envoyer le message
+  <button type="submit" class="form-submit" id="formSubmitBtn">
+    <i class="fa-solid fa-paper-plane" style="margin-right:8px"></i> <span id="formBtnLabel">Envoyer le message</span>
   </button>
+  <p id="formStatus" style="margin-top:14px; font-size:.88rem; text-align:center;"></p>
 </form>
     </div>
   </div>
@@ -866,6 +873,48 @@
     navLinks.forEach(a => {
       a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
     });
+  });
+
+  /* ── Envoi du formulaire de contact en AJAX (sans quitter la page) ── */
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('formSubmitBtn');
+  const submitLabel = document.getElementById('formBtnLabel');
+
+  contactForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Envoi en cours…';
+    formStatus.textContent = '';
+    formStatus.style.color = '';
+
+    const formData = new FormData(contactForm);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (response.status === 200 && result.success) {
+        formStatus.textContent = 'Message envoyé avec succès ! Merci, je vous répondrai bientôt.';
+        formStatus.style.color = 'var(--accent)';
+        contactForm.reset();
+      } else {
+        formStatus.textContent = "Une erreur est survenue lors de l'envoi. Merci de réessayer.";
+        formStatus.style.color = '#e06c6c';
+      }
+    } catch (error) {
+      formStatus.textContent = "Impossible d'envoyer le message. Vérifiez votre connexion et réessayez.";
+      formStatus.style.color = '#e06c6c';
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Envoyer le message';
+    }
   });
 </script>
 </body>
