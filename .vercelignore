@@ -1,0 +1,6 @@
+.git
+test-output
+tests
+.env*
+.vercel
+node_modules

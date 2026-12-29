@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="robots" content="noindex">
+  <title>Merci pour votre message — Hugues Elohim</title>
+  <link rel="stylesheet" href="/assets/style-0775d108c797cbc8.css">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script src="/pwa-client.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; background: #0a0d14; color: #e2e8f0; font-family: 'DM Sans', system-ui, sans-serif; display: grid; place-items: center; padding: 32px 20px; line-height: 1.7; }
+    main { width: min(100%, 620px); background: #111520; border: 1px solid rgba(201,167,77,.2); border-radius: 24px; padding: clamp(28px, 7vw, 60px); text-align: center; }
+    .signature { margin: 0 0 32px; color: #c9a74d; font-size: .9rem; letter-spacing: .4px; }
+    .check { width: 68px; height: 68px; margin: 0 auto 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(201,167,77,.1); color: #c9a74d; }
+    h1 { margin: 0 0 16px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 6vw, 2.7rem); line-height: 1.2; font-weight: 600; }
+    .message { margin: 0 0 32px; color: #a4adc0; }
+    .home { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; gap: 10px; padding: 14px 24px; border-radius: 10px; background: #c9a74d; color: #0a0d14; font-weight: 700; text-decoration: none; transition: background .2s; }
+    .home:hover { background: #e8c96b; }
+    .home:focus-visible { outline: 3px solid #e8c96b; outline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="signature">OYOUELE Hugues Elohim</p>
+    <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
+    <h1>Merci pour votre message !</h1>
+    <p class="message">Merci de m'avoir contacté. Je vous répondrai dès que possible.</p>
+    <a class="home" href="/#accueil"><span aria-hidden="true">←</span> Revenir à l'accueil</a>
+  </main>
+  <script>
+    try {
+      if (sessionStorage.getItem('portfolio-contact-submitted') === '1') {
+        localStorage.removeItem('portfolio-contact-draft');
+        sessionStorage.removeItem('portfolio-contact-submitted');
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>
